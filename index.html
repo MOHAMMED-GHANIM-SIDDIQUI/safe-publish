@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-repo="safe-publish">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe publish</title>
+<meta name="description" content="Two copies of the same shop are updated side by side. One breaks in front of its visitors. The other never does.">
+<meta property="og:title" content="Safe publish">
+<meta property="og:description" content="Two copies of the same shop are updated side by side. One breaks in front of its visitors. The other never does.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohammed-ghanim-siddiqui.github.io/safe-publish/">
+<meta property="og:image" content="https://mohammed-ghanim-siddiqui.github.io/safe-publish/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="site/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/base.css">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><b>Safe publish</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/safe-publish">Code on GitHub</a></header>
+<main>
+<section class="intro">
+  <h1>Nobody should see half a website</h1>
+  <p class="lead">One shop, updated two ways. After every step, a visitor opens both. This is a recording of the real code at work, so pick a bad day and watch.</p>
+  <div class="days" id="days" role="group" aria-label="What happens"></div>
+  <div class="shops">
+    <article class="shop bad" id="plain"><header><h2>Copy the files over</h2><p class="count"></p></header><div class="frame"><div class="glass"></div></div><p class="say"></p><ol class="visitors" aria-hidden="true"></ol></article>
+    <article class="shop good" id="safe"><header><h2>Safe publish</h2><p class="count"></p></header><div class="frame"><div class="glass"></div><div class="bench" aria-hidden="true"></div></div><p class="say"></p><ol class="visitors" aria-hidden="true"></ol></article>
+  </div>
+  <div class="player"><button id="play" class="go">Pause</button><input type="range" id="time" min="0" value="0" aria-label="Step"><span id="clock" class="num"></span></div>
+</section>
+
+<section>
+  <h2>How it stays whole</h2>
+  <ol class="steps">
+    <li class="pane" style="--pane:var(--grey)"><h3>Check</h3><p>Dead links, empty files, missing pages and forgotten keys are caught before anything moves.</p></li>
+    <li class="pane" style="--pane:var(--blue)"><h3>Seal a copy</h3><p>The site is copied to one side and named after its contents. If one letter changes later, the name no longer fits.</p></li>
+    <li class="pane" style="--pane:var(--green)"><h3>Switch once</h3><p>The web server follows one shortcut. Replacing it is a single step, so there is no "in between" to see.</p></li>
+    <li class="pane" style="--pane:var(--bronze)"><h3>Look, or go back</h3><p>It takes a last look at the live site. If that fails, the old release returns, complete.</p></li>
+  </ol>
+</section>
+
+<section class="use">
+  <div><h2>Five commands</h2><p class="lead">It needs Python and nothing else.</p></div>
+  <pre class="pane deep" tabindex="0"><code>$ python3 -m safepublish check ./site
+index.html links to orders.html, which is not there.
+
+$ python3 -m safepublish stage ./site ./live
+Sealed 7d3f0a91c2be
+
+$ python3 -m safepublish go ./live 7d3f0a91c2be
+Live: 7d3f0a91c2be
+
+$ python3 -m safepublish back ./live
+Live again: 1b9e44d07a3c</code></pre>
+</section>
+</main>
+</div>
+<script type="module" src="site/app.js"></script>
+<script type="module" src="site/series.js"></script>
+</body>
+</html>

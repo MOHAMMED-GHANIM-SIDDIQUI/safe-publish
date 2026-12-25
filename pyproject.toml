@@ -1,0 +1,12 @@
+[project]
+name = "safe-publish"
+version = "1.0.0"
+description = "Updates a folder of web pages without ever showing visitors a half-finished site"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+safe-publish = "safepublish.__main__:main"
+
+[tool.setuptools]
+packages = ["safepublish"]
