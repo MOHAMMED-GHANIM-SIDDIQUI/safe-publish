@@ -1,7 +1,7 @@
 // Replays site/data.json, which record.py makes by updating two real folders on disk.
 const $ = (id) => document.getElementById(id);
 const { runs, contents } = await (await fetch(new URL("data.json", import.meta.url))).json();
-const DAYS = { normal: "A normal day", stop: "The connection drops", link: "A dead link", key: "A key left in the code", colleague: "A colleague got there first", price: "A wrong price went live" };
+const DAYS = { normal: "Normal update", stop: "Connection drops", link: "Broken link", key: "Exposed key", colleague: "Colleague published first", price: "Wrong price published" };
 const still = matchMedia("(prefers-reduced-motion:reduce)");
 const WIDTH = 460, HEIGHT = 330, STEP = 720;
 
@@ -48,7 +48,7 @@ function side(id, steps) {
   }
   frame.classList.toggle("hurt", Boolean(step.trouble));
   frame.setAttribute("role", "img");
-  frame.setAttribute("aria-label", step.trouble ? `The shop, broken: ${step.trouble}` : "The shop, whole");
+  frame.setAttribute("aria-label", step.trouble ? `The shop, broken: ${step.trouble}` : "The shop, working");
   el.querySelector(".say").textContent = step.trouble && !step.say.includes(step.trouble) ? `${step.say}. ${step.trouble}.`.replace("..", ".") : `${step.say}${/[.!?]$/.test(step.say) ? "" : "."}`;
   const seen = steps.slice(0, at + 1);
   const hurt = seen.filter((s) => s.trouble).length;

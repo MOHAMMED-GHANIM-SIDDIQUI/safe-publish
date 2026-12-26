@@ -42,9 +42,9 @@ class Side:
     def visit(self, say: str) -> None:
         files = keep(self.folder)
         if files not in self.good:
-            trouble = "Half old, half new"
+            trouble = "Mix of old and new files"
         elif problems := check(self.folder):
-            trouble = "The key is public" if "key" in problems[0] else "A dead link"
+            trouble = "The key is public" if "key" in problems[0] else "Broken link"
         else:
             trouble = self.wrong.get(json.dumps(files, sort_keys=True))
         self.steps.append({"say": say, "files": files, "trouble": trouble, "built": list(self.building), "release": current(self.folder.parent) if self.folder.name == "current" else None})
@@ -69,13 +69,13 @@ def publish(side: Side, source: Path, live: Path) -> None:
             side.building.append(detail)
             side.visit(f"Copying {detail} to one side")
         elif what == "seal":
-            side.visit("Checked and sealed. Nobody has noticed a thing")
+            side.visit("Checked and sealed. The live site has not changed")
 
     try:
         name = stage(source, live, step)
         go(live, name)
         side.building = []
-        side.visit("One switch, and everyone gets the new site")
+        side.visit("Switched. All visitors see the new site")
     except PublishError as error:
         side.visit(f"Stopped. {error}")
 
@@ -95,7 +95,7 @@ def scenario(kind: str) -> dict:
             index.write_text(index.read_text().replace("₹12,500", "₹125"))
 
         good = [keep(old), keep(new)]
-        wrong = {json.dumps(good[1], sort_keys=True): "Selling a door for ₹125"} if kind == "price" else {}
+        wrong = {json.dumps(good[1], sort_keys=True): "Door listed at ₹125"} if kind == "price" else {}
         go(live, stage(old, live))
         shutil.copytree(old, plain)
         a, b = Side(plain, good, wrong), Side(live / "current", good, wrong)
@@ -109,7 +109,7 @@ def scenario(kind: str) -> dict:
             copy_over(a, old)
             (plain / "lamp.svg").unlink()
             back(live)
-            b.visit("One switch back. The old site returns, complete")
+            b.visit("Rolled back. The previous site is restored")
         elif kind == "colleague":  # both started from the same old site
             mine = stage(new, live, lambda what, detail: None)
             fixed = root / "fixed"
@@ -117,7 +117,7 @@ def scenario(kind: str) -> dict:
             page = fixed / "index.html"
             page.write_text(page.read_text().replace("<body>\n", '<body>\n<p class="note">Closed this Friday</p>\n'))
             good.append(keep(fixed))
-            wrong[json.dumps(good[1], sort_keys=True)] = "Nobody knows it is closed on Friday"
+            wrong[json.dumps(good[1], sort_keys=True)] = "The Friday notice is missing"
             for side in (a, b):
                 side.visit("You start work on the new site")
             shutil.copyfile(page, plain / "index.html")
@@ -136,7 +136,7 @@ def scenario(kind: str) -> dict:
             else:
                 publish(b, new, live)
 
-        a.wait({"stop": "The connection dropped. It stays like this until someone looks", "price": "All files are back", "link": "Done. The Order button goes nowhere", "key": "Done. Anyone can read the key"}.get(kind, "Done"))
+        a.wait({"stop": "The connection dropped. The site stays in this state until it is fixed", "price": "All files are back", "link": "Done. The Order button is broken", "key": "Done. The key is visible to visitors"}.get(kind, "Done"))
         b.wait(b.steps[-1]["say"] if b.steps[-1]["say"].startswith("Stopped") or kind == "stop" else "Done")
         return {"id": kind, "plain": a.steps[:LENGTH], "safe": b.steps[:LENGTH]}
 
@@ -155,7 +155,7 @@ def publish_until_drop(side: Side, source: Path, live: Path) -> None:
     try:
         stage(source, live, step)
     except Dropped:
-        side.visit("The connection dropped. The live site was never touched")
+        side.visit("The connection dropped. The live site was not affected")
 
 
 def build() -> str:
